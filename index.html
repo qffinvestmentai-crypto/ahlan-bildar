@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173e36">
+  <meta name="description" content="أهلًا بالدار: قالب دليل ضيف عربي–إنجليزي قابل للتعبئة، لترتيب تعليمات الوصول والإنترنت والأجهزة والمغادرة في ملف واحد.">
+  <title>أهلًا بالدار — قالب دليل الضيف العربي–الإنجليزي</title>
+  <style>
+    :root{--ink:#203b35;--muted:#606d66;--green:#173e36;--light:#edf3ef;--paper:#faf8f2;--white:#fff;--gold:#e6bc73;--line:#dce3dc;--radius:22px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9;-webkit-text-size-adjust:100%}
+    a{color:inherit;text-underline-offset:5px}
+    a:focus-visible,summary:focus-visible{outline:3px solid #bd7e28;outline-offset:6px;border-radius:4px}
+    .container{width:min(1120px,calc(100% - 36px));margin-inline:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:800}
+    .brand-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--green);font-size:22px}
+    .contact-link{font-size:13px;font-weight:700;white-space:nowrap}
+    .hero{display:grid;gap:36px;padding-block:46px 52px;align-items:center}
+    .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.3px;color:var(--green);background:#e7ede5;border:1px solid #d7e0d4;border-radius:30px;padding:6px 13px;margin-bottom:18px}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(32px,5.2vw,56px);line-height:1.4;letter-spacing:-1.1px;font-weight:800}
+    h1 span{color:#637d55}
+    .lead{font-size:17px;color:var(--muted);margin-top:20px;max-width:610px}
+    .hero-note{margin-top:24px;padding:15px 18px;background:var(--green);color:#fff;border-radius:14px;font-size:15px;font-weight:700}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}
+    .chip{font-size:12px;border:1px solid var(--line);border-radius:30px;padding:4px 11px;background:#fff8}
+    .preview-wrap{padding:25px 18px;background:#e4ebe1;border-radius:30px;position:relative;overflow:hidden}
+    .preview-wrap:before{content:"";position:absolute;top:-65px;left:-55px;width:190px;height:190px;border:35px solid #d4ddce;border-radius:50%;opacity:.7}
+    .preview{position:relative;background:var(--white);border:1px solid #dce2d7;border-radius:16px;padding:25px;box-shadow:0 15px 35px #173e3610}
+    .preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;color:var(--muted);padding-bottom:15px;border-bottom:1px solid var(--line)}
+    .preview h2{font-size:28px;margin-top:24px;line-height:1.5}
+    .preview-sub{font-size:13px;color:var(--muted)}
+    .preview-nav{display:flex;flex-wrap:wrap;gap:7px;margin-block:20px}
+    .preview-nav span{background:var(--light);border-radius:7px;padding:3px 9px;font-size:11px}
+    .sample{padding:17px;background:#faf8f2;border-inline-start:3px solid var(--gold);border-radius:8px}
+    .sample strong{display:block;font-size:13px;margin-bottom:8px}
+    .sample p{font-size:13px;line-height:1.85}
+    .sample p[lang="en"]{margin-top:12px;padding-top:12px;border-top:1px solid #e5e3db;color:var(--muted);text-align:left}
+    .preview-caption{position:relative;text-align:center;margin-top:15px;color:var(--muted);font-size:11px}
+    section{padding-block:48px}
+    .section-head{max-width:710px;margin-bottom:25px}
+    .kicker{display:block;color:#657953;font-size:12px;font-weight:700;margin-bottom:8px}
+    h2{font-size:clamp(25px,3.5vw,35px);line-height:1.5;letter-spacing:-.5px}
+    .section-head p{margin-top:12px;color:var(--muted);font-size:15px}
+    .problem{border-block:1px solid var(--line)}
+    .grid{display:grid;gap:16px}
+    .issue{padding:23px;background:#fff;border:1px solid var(--line);border-radius:var(--radius)}
+    .icon{display:block;font-size:25px;margin-bottom:11px}
+    h3{font-size:18px;line-height:1.6}
+    .issue p,.feature p{font-size:14px;color:var(--muted);margin-top:9px}
+    .solution{display:grid;gap:26px;align-items:start}
+    .solution-copy p{color:var(--muted);margin-top:15px;font-size:15px}
+    .steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:steps}
+    .steps li{counter-increment:steps;display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+    .steps li:before{content:counter(steps,decimal-leading-zero);display:grid;place-items:center;flex:0 0 35px;height:35px;background:var(--light);border-radius:50%;font-size:12px;font-weight:700}
+    .steps strong{font-size:15px}
+    .steps p{font-size:13px;color:var(--muted);margin-top:4px}
+    .features-band{background:var(--green);color:#fff}
+    .features-band .kicker{color:var(--gold)}
+    .features-band .section-head p{color:#d0dcd5}
+    .feature{padding:22px;border:1px solid #ffffff26;border-radius:18px;background:#ffffff05}
+    .feature p{color:#d0dcd5}
+    .features-footnote{font-size:12px;color:#c3d2c8;margin-top:20px}
+    .pricing{padding-top:58px}
+    .tier-grid{display:grid;gap:18px;align-items:stretch}
+    .tier{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:25px}
+    .tier.featured{border:2px solid var(--green);padding:24px;background:#f5f8f2}
+    .tier-tag{font-size:11px;font-weight:700;color:#52654c;margin-bottom:10px}
+    .tier h3{font-size:23px;overflow-wrap:anywhere}
+    .tier-desc{font-size:13px;color:var(--muted);margin-top:7px}
+    .price{font-size:39px;font-weight:800;line-height:1.4;margin-top:20px;overflow-wrap:anywhere}
+    .qar{display:block;font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+    .once{font-size:11px;color:var(--muted);margin-top:7px}
+    .tier ul{list-style:none;padding:17px 0 0;margin:18px 0 20px;border-top:1px solid var(--line)}
+    .tier li{position:relative;padding-inline-start:22px;margin-bottom:11px;font-size:13px}
+    .tier li:before{content:"✓";position:absolute;inset-inline-start:0;color:#567448;font-weight:800}
+    .tier-fit{margin-top:auto;border-radius:10px;background:var(--light);padding:11px 13px;font-size:12px}
+    .pricing-note{font-size:12px;color:var(--muted);margin-top:18px}
+    .purchase-direction{margin-top:22px;text-align:center;padding:20px;border:1px solid var(--line);border-radius:16px;background:#eee9df}
+    .purchase-direction strong{display:block;font-size:16px}
+    .purchase-direction p{font-size:12px;color:var(--muted);margin-top:5px}
+    .fit-note{margin-top:20px;color:var(--muted);font-size:13px;padding-inline-start:15px;border-inline-start:3px solid var(--gold)}
+    .faq{border-top:1px solid var(--line)}
+    details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden}
+    summary{padding:18px 20px;cursor:pointer;font-size:15px;font-weight:700;line-height:1.8}
+    details[open] summary{border-bottom:1px solid var(--line);background:#f4f6f0}
+    details p{padding:17px 20px;font-size:14px;color:var(--muted)}
+    .contact{padding-top:0}
+    .contact-box{display:flex;flex-direction:column;gap:22px;padding:28px;background:#e8eee5;border:1px solid #dce4d7;border-radius:var(--radius)}
+    .contact-box h2{font-size:26px}
+    .contact-box p{font-size:14px;color:var(--muted);margin-top:7px}
+    .email{display:inline-block;align-self:flex-start;background:var(--green);color:#fff;border-radius:12px;padding:12px 16px;font-size:13px;text-decoration:none;overflow-wrap:anywhere;max-width:100%}
+    .email:hover{background:#245447}
+    footer{padding:0 0 32px}
+    .next-step{padding-top:23px;border-top:1px solid var(--line);font-size:13px;font-weight:700}
+    @media(min-width:700px){.container{width:min(1120px,calc(100% - 64px))}.grid{grid-template-columns:repeat(3,1fr)}.features-grid{grid-template-columns:repeat(2,1fr)}.solution{grid-template-columns:1fr 1fr;gap:45px}.contact-box{flex-direction:row;align-items:center;justify-content:space-between}.email{align-self:center;flex-shrink:0}}
+    @media(min-width:980px){.hero{grid-template-columns:1.2fr 1fr;gap:55px;padding-block:65px 72px}.preview-wrap{padding:32px}.tier-grid{grid-template-columns:repeat(3,minmax(0,1fr))}section{padding-block:60px}}
+    @media(prefers-reduced-motion:no-preference){.email{transition:background .2s}}
+    @media print{body{background:#fff;color:#000}.container{width:100%}.hero,.tier-grid,.grid,.solution{display:block}.tier,.issue,.feature{break-inside:avoid;margin-bottom:15px}.features-band{background:#fff;color:#000}.feature p,.features-band .section-head p,.features-footnote{color:#333}.preview{box-shadow:none}}
+  </style>
+</head>
+<body>
+  <header class="container">
+    <div class="topbar">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">⌂</span><span>أهلًا بالدار</span></div>
+      <a class="contact-link" href="mailto:qff.investment@gmail.com">للتواصل ↗</a>
+    </div>
+  </header>
+  <main>
+    <div class="container">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow">قالب دليل الضيف · عربي–إنجليزي</span>
+          <h1 id="hero-title">تعليمات إقامتك،<br><span>في دليل واحد واضح.</span></h1>
+          <p class="lead">حوّل تعليمات إقامتك المبعثرة إلى دليل عربي–إنجليزي واضح، بقالب قابل للتعبئة بدل البدء من صفحة فارغة.</p>
+          <p class="lead">«أهلًا بالدار» لمضيفي الشقق وبيوت العطلات والإقامات القصيرة: رتّب معلوماتك، أضف تفاصيل وحدتك، وشارك الدليل مع ضيوفك.</p>
+          <div class="hero-note">اختر باقتك ثم ادفع عبر الأزرار في الأسفل</div>
+          <div class="chips" aria-label="معلومات سريعة">
+            <span class="chip">شراء مرة واحدة</span>
+            <span class="chip">قالب جاهز للتعبئة</span>
+            <span class="chip">دون اشتراك منا</span>
+          </div>
+        </div>
+        <div class="preview-wrap">
+          <div class="preview">
+            <div class="preview-top"><span>أهلًا بالدار — دليل الضيف</span><span aria-hidden="true">✦</span></div>
+            <h2>إقامة طيبة،<br>وأهلًا بك في الدار.</h2>
+            <p class="preview-sub" lang="en" dir="ltr">A warm welcome to your stay.</p>
+            <div class="preview-nav" aria-label="أمثلة لأقسام الدليل"><span>الوصول</span><span>الإنترنت</span><span>المغادرة</span></div>
+            <div class="sample">
+              <strong>مثال من أسلوب القالب · المغادرة</strong>
+              <p>قبل المغادرة، أعد المفتاح إلى [المكان] وأرسل رسالة إلى [وسيلة التواصل].</p>
+              <p lang="en" dir="ltr">Before you leave, return the key to [location] and send a message via [contact method].</p>
+            </div>
+          </div>
+          <p class="preview-caption">عرض توضيحي للنص والترتيب، وليس صورة من الملف.</p>
+        </div>
+      </section>
+      <section class="problem" aria-labelledby="problem-title">
+        <div class="section-head">
+          <span class="kicker">المشكلة ليست نقص المعلومات</span>
+          <h2 id="problem-title">بل تفرّقها بين الرسائل والملاحظات.</h2>
+          <p>أنت تعرف تفاصيل إقامتك. التحدّي هو جمعها بطريقة يستطيع الضيف الرجوع إليها دون البحث في محادثة طويلة.</p>
+        </div>
+        <div class="grid">
+          <article class="issue"><span class="icon" aria-hidden="true">💬</span><h3>تعليمات متفرّقة</h3><p>معلومة الدخول في رسالة، وكلمة مرور الإنترنت في أخرى، وتعليمات المغادرة لم تُكتب بعد.</p></article>
+          <article class="issue"><span class="icon" aria-hidden="true">🌐</span><h3>لغتان تحتاجان ترتيبًا</h3><p>تجهيز النص العربي ونظيره الإنجليزي من الصفر يعني مزيدًا من الكتابة والمراجعة.</p></article>
+          <article class="issue"><span class="icon" aria-hidden="true">📄</span><h3>صفحة فارغة تؤجّل البداية</h3><p>ما الأقسام المهمة؟ وبأي ترتيب؟ القالب يمنحك نقطة بداية محددة بدل تصميم كل شيء بنفسك.</p></article>
+        </div>
+      </section>
+      <section class="solution" aria-labelledby="solution-title">
+        <div class="solution-copy">
+          <span class="kicker">الحل: ابدأ من هيكل مكتوب</span>
+          <h2 id="solution-title">قالب تعبّئه بمعلوماتك،<br>لا دليل تكتبه من الصفر.</h2>
+          <p>نصوص تشغيلية أصلية بالعربية والإنجليزية، وحقول واضحة وأمثلة تعبئة. يأتي النص العربي ثم نظيره الإنجليزي في كتل قصيرة بتنسيق رأسي مناسب للقراءة على الهاتف.</p>
+          <p>لا تحتاج إلى خبرة تصميم. تحتاج إلى معرفة تفاصيل إقامتك، وبرنامج متوافق مع ملفات <bdi>DOCX</bdi>، ومراجعة نهائية قبل المشاركة.</p>
+        </div>
+        <ol class="steps">
+          <li><div><strong>أضف معلومات الإقامة</strong><p>استبدل الحقول في ملف DOCX بتفاصيل الوصول والاتصال والتعليمات الخاصة بوحدتك.</p></div></li>
+          <li><div><strong>راجع ما ينطبق على ضيوفك</strong><p>احذف الأقسام غير المناسبة، وتحقق من تطابق اللغتين وصحة معلومات الاتصال.</p></div></li>
+          <li><div><strong>صدّر نسخة الضيف</strong><p>صدّر الدليل إلى PDF، وافتحه على هاتفك لفحص التنسيق والروابط قبل مشاركته.</p></div></li>
+        </ol>
+      </section>
+    </div>
+    <section class="features-band" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">مزايا المنتج</span>
+          <h2 id="features-title">تفاصيل عملية، من الوصول إلى المغادرة.</h2>
+          <p>القيمة في ترتيب المحتوى وتجهيز نقطة بداية قابلة للتعديل، لا في إضافة أداة جديدة عليك إدارتها.</p>
+        </div>
+        <div class="grid features-grid">
+          <article class="feature"><span class="icon" aria-hidden="true">✍️</span><h3>نصوص فعلية، لا عناوين فقط</h3><p>تعليمات باللغتين مع حقول تستبدلها بمعلوماتك. عند إضافة تعليمات جديدة، تكتب معناها في اللغتين وتراجع تطابقهما.</p></article>
+          <article class="feature"><span class="icon" aria-hidden="true">📱</span><h3>ترتيب رأسي للقراءة</h3><p>كتل عربية وإنجليزية قصيرة ومتتابعة. افحص ملفك النهائي على الهاتف، فقد يختلف التنسيق بحسب برنامج التحرير.</p></article>
+          <article class="feature"><span class="icon" aria-hidden="true">🗂️</span><h3>تغطية بحسب احتياجك</h3><p>نسخة مختصرة للأساسيات، أو كاملة تشمل الأجهزة وقواعد الإقامة والأعطال وحقول الطوارئ والخدمات القريبة الاختيارية.</p></article>
+          <article class="feature"><span class="icon" aria-hidden="true">🏡</span><h3>لإقامة واحدة أو عدة إقامات</h3><p>اختر نطاق الاستخدام المناسب. الباقة متعددة الإقامات تشمل جدولًا لمتابعة إصدار الدليل وآخر مراجعة دون بيانات الضيوف.</p></article>
+        </div>
+        <p class="features-footnote">عدد الصفحات المذكور للباقات يخص القالب الأصلي؛ قد يزيد بعد إضافة معلوماتك.</p>
+      </div>
+    </section>
+    <div class="container">
+      <section class="pricing" aria-labelledby="tiers-title">
+        <div class="section-head">
+          <span class="kicker">الباقات</span>
+          <h2 id="tiers-title">اختر حجم الدليل ونطاق استخدامه.</h2>
+          <p>جميع الباقات قوالب تعبّئها بنفسك، وليست خدمة تخصيص. اختر بحسب الأقسام التي تحتاجها وعدد الإقامات التي تديرها.</p>
+        </div>
+        <div class="tier-grid">
+          <article class="tier" aria-labelledby="tier-1">
+            <div class="tier-tag">للأساسيات · إقامة واحدة</div>
+            <h3 id="tier-1">بداية واضحة</h3>
+            <p class="tier-desc">دليل مختصر للمعلومات الأساسية.</p>
+            <div class="price"><bdi>$15</bdi></div>
+            <small class="qar">المعادل التقريبي بالريال القطري: <bdi>≈ ٥٥ ر.ق تقريباً</bdi></small>
+            <p class="once">بالدولار الأمريكي · دفعة واحدة</p>
+            <ul>
+              <li>قالب عربي–إنجليزي من أربع صفحات.</li>
+              <li>الترحيب والتواصل، الوصول والدخول، الإنترنت، والمغادرة.</li>
+              <li>ملف DOCX قابل للتحرير وPDF لمعاينة القالب.</li>
+              <li>تعليمات تعبئة من صفحة واحدة.</li>
+              <li>حق الاستخدام لإقامة واحدة ومشاركة النسخة المعبأة مع ضيوفها.</li>
+            </ul>
+            <p class="tier-fit">مناسبة إذا كانت تعليمات إقامتك بسيطة ومحدودة.</p>
+          </article>
+          <article class="tier featured" aria-labelledby="tier-2">
+            <div class="tier-tag">لتفاصيل أكثر · إقامة واحدة</div>
+            <h3 id="tier-2">إقامة مرتبة</h3>
+            <p class="tier-desc">دليل كامل لتفاصيل الإقامة اليومية.</p>
+            <div class="price"><bdi>$29</bdi></div>
+            <small class="qar">المعادل التقريبي بالريال القطري: <bdi>≈ ١٠٦ ر.ق تقريباً</bdi></small>
+            <p class="once">بالدولار الأمريكي · دفعة واحدة</p>
+            <ul>
+              <li>قالب عربي–إنجليزي كامل من ثماني صفحات.</li>
+              <li>الأساسيات، والأجهزة، وقواعد الإقامة، والأعطال والطوارئ، والخدمات القريبة.</li>
+              <li>ملف DOCX قابل للتحرير وPDF لمعاينة القالب.</li>
+              <li>تعليمات تعبئة من صفحتين وقائمة فحص من صفحة واحدة.</li>
+              <li>حق الاستخدام لإقامة واحدة ومشاركة النسخة المعبأة مع ضيوفها.</li>
+            </ul>
+            <p class="tier-fit">مناسبة إذا احتاجت إقامتك إلى شرح الأجهزة والتعليمات التشغيلية.</p>
+          </article>
+          <article class="tier" aria-labelledby="tier-3">
+            <div class="tier-tag">لإدارة عدة وحدات · حتى خمس إقامات</div>
+            <h3 id="tier-3">ضيافة متعددة</h3>
+            <p class="tier-desc">الدليل الكامل مع نطاق استخدام أوسع.</p>
+            <div class="price"><bdi>$49</bdi></div>
+            <small class="qar">المعادل التقريبي بالريال القطري: <bdi>≈ ١٧٨ ر.ق تقريباً</bdi></small>
+            <p class="once">بالدولار الأمريكي · دفعة واحدة</p>
+            <ul>
+              <li>قالب عربي–إنجليزي كامل من ثماني صفحات.</li>
+              <li>ملف DOCX قابل للتحرير وPDF لمعاينة القالب؛ تنسخ الملف وتعبئه لكل إقامة بنفسك.</li>
+              <li>تعليمات تعبئة من صفحتين وقائمة فحص من صفحة واحدة.</li>
+              <li>جدول متابعة قابل للتحرير من صفحة واحدة لخمس إقامات، دون بيانات الضيوف.</li>
+              <li>حق الاستخدام لما يصل إلى خمس إقامات تديرها ومشاركة النسخ المعبأة مع ضيوفها.</li>
+            </ul>
+            <p class="tier-fit">مناسبة إذا كنت تدير عدة إقامات وتحتاج متابعة مراجعات أدلتها.</p>
+          </article>
+        </div>
+        <p class="pricing-note">المعادل بالريال القطري تقريبي؛ قد يختلف المبلغ الذي يخصمه مزود الدفع عند تحويل العملة.</p>
+        <div class="purchase-direction">
+          <strong>اختر باقتك ثم ادفع عبر الأزرار في الأسفل</strong>
+          <p>الشراء متاح الآن، وملفات القالب جاهزة للتعبئة.</p>
+        </div>
+        <p class="fit-note">القيمة هي تقليل جهد الكتابة والتنظيم، وليست ضمانًا لخفض أسئلة الضيوف أو تحسين التقييمات أو زيادة الحجوزات.</p>
+      </section>
+      <section class="faq" aria-labelledby="faq-title">
+        <div class="section-head">
+          <span class="kicker">الأسئلة الشائعة</span>
+          <h2 id="faq-title">قبل أن تختار، هذه التفاصيل مهمة.</h2>
+        </div>
+        <details>
+          <summary>لمن يناسب هذا القالب؟</summary>
+          <p>لمن يستقبل ضيوفًا في إقامة قصيرة ويريد جمع تعليماته بالعربية والإنجليزية في مستند منظم. يناسب المضيفين في المغرب وتونس ومصر وبقية الأسواق التي تناسب ضيوفها هاتان اللغتان. لا يتضمن الفرنسية أو تكييفًا تلقائيًا مع بلد معين؛ إذا كان معظم ضيوفك يحتاجون لغة أخرى، فلن تكفي هذه الحزمة وحدها.</p>
+        </details>
+        <details>
+          <summary>هل تشمل الباقة تخصيص الدليل لإقامتي؟</summary>
+          <p>لا. تشتري قالبًا جاهزًا للتعبئة ومرفقات الباقة المحددة. تضيف أنت بيانات الإقامة وتراجعها، ثم تصدّر النسخة النهائية وتشاركها. لا تشمل الباقات تخصيصًا يدويًا أو موقعًا إلكترونيًا أو استضافة أو اشتراكًا أو إرسال الدليل إلى الضيوف نيابة عنك. نسخة PDF المرفقة لمعاينة القالب قبل التعبئة، وليست دليلًا مخصصًا لإقامتك.</p>
+        </details>
+        <details>
+          <summary>هل أحتاج إلى خبرة تصميم أو برنامج مدفوع؟</summary>
+          <p>لا تحتاج إلى خبرة تصميم، لكن يلزمك برنامج متوافق مع DOCX، ويمكن استخدام برنامج مجاني متوافق. يُفضّل التحرير على الحاسوب. قد يختلف التنسيق بين البرامج؛ راجع اتجاه الكتابة وفواصل الصفحات والروابط بعد التصدير إلى PDF، ثم افحص الملف على هاتفك.</p>
+        </details>
+        <details>
+          <summary>هل النصوص باللغتين مكتوبة، أم أنها عناوين فقط؟</summary>
+          <p>يتضمن القالب نصوصًا تشغيلية أصلية بالعربية والإنجليزية، لا عناوين مترجمة فقط، مع حقول وأمثلة تستبدلها بمعلوماتك. عند إضافة تعليمات جديدة، عليك كتابة معناها في اللغتين ومراجعة تطابقهما. النصوص ليست ترجمة معتمدة.</p>
+        </details>
+        <details>
+          <summary>هل يتضمن أرقام طوارئ أو شروطًا قانونية جاهزة؟</summary>
+          <p>النسخة الكاملة تتضمن حقولًا لمعلومات الطوارئ تملؤها بعد التحقق منها محليًا، وليست أرقامًا موحدة لكل الدول. قواعد الإقامة تعليمات تشغيلية وليست عقدًا أو شروطًا قانونية. لا يتضمن المنتج نصائح طبية أو قانونية. لا تضع رموز الدخول الحساسة في نسخة منشورة للعامة؛ شاركها فقط مع المخولين وفي الوقت المناسب.</p>
+        </details>
+        <details>
+          <summary>هل يمكنني استخدامه لعدة إقامات أو إعادة بيعه؟</summary>
+          <p>باقتا بداية واضحة وإقامة مرتبة لإقامة واحدة لكل شراء، وباقة ضيافة متعددة لما يصل إلى خمس إقامات تديرها. يمكنك تعديل النسخ ومشاركتها مع ضيوف الإقامات المشمولة. لا يُسمح بإعادة بيع القالب أو توزيع ملفاته الأصلية أو تقديمه ضمن مكتبة قوالب للآخرين. لا تشمل الرخصة وعدًا بتحديثات مستقبلية.</p>
+        </details>
+        <details>
+          <summary>هل يضمن تقليل الأسئلة؟ ولماذا أشتريه بدل قالب مجاني؟</summary>
+          <p>لا يضمن انخفاض الأسئلة أو تحسن التقييمات أو زيادة الحجوزات. ما تشتريه هو ترتيب مختصر ونصوص عربية–إنجليزية قابلة للتعبئة وأمثلة وتعليمات واضحة. إذا كان لديك بالفعل دليل مجاني يلبي احتياجاتك، فقد لا تحتاج إلى شراء هذا المنتج.</p>
+        </details>
+      </section>
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="contact-box">
+          <div>
+            <h2 id="contact-title">للتواصل</h2>
+            <p>لديك سؤال عن ملاءمة القالب لإقامتك أو الفرق بين الباقات؟ راسلنا.</p>
+          </div>
+          <a class="email" href="mailto:qff.investment@gmail.com"><bdi>qff.investment@gmail.com</bdi></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="container">
+    <p class="next-step">⚡ خطوتك الرابحة التالية: اختر اليوم الباقة التي تغطي عدد إقاماتك والأقسام التي يحتاجها ضيوفك.</p>
+  </footer>
+<!-- mared:legal:start --><section dir="rtl" lang="ar" style="max-width:760px;margin:32px auto;padding:20px 16px;border-top:1px solid rgba(0,0,0,.12);font-family:system-ui,sans-serif;line-height:1.8">
+<h2 style="font-size:20px">ما ستحصل عليه</h2><p>أهلًا بالدار — قالب دليل الضيف — كل ما يحتاج ضيفك إلى معرفته، في مكان واحد.
+
+«أهلًا بالدار» قالب رقمي أصلي لمضيفي الشقق وبيوت العطلات والإقامات القصيرة. يساعدك على ترتيب تعليمات الوصول والإنترنت والأجهزة والمغادرة، ثم مشاركتها مع الضيف في ملف واحد.
+
+مناسب للمضيف الذي يدير حجوزاته بنفسه أو مع مساعد، ويستطيع تعديل مستند بسيط دون الرغبة في تصميم دليل من الصفر. يخدم المضيفين في المغرب وتونس ومصر وبقية الأسواق، متى كانت العربية والإنجليزية مناسبتين لضيوفهم. لا يتضمن الفرنسية.
+
+النسخة الكاملة ثماني صفحات: ١) الترحيب وجهات الاتصال، ٢) الوصول والدخول، ٣) الإنترنت، ٤) تشغيل الأجهزة، ٥) قواعد الإقامة التشغيلية، ٦) الإبلاغ عن الأعطال وحقول معلومات الطوارئ، ٧) الخدمات القريبة الاختيارية، ٨) المغادرة..</p>
+<h3>الأسعار النهائية والباقات</h3><ul><li style="margin:8px 0"><b>بداية واضحة</b>: <b>$15</b> <small style="opacity:.75">(≈ ٥٥ ر.ق تقريباً)</small> — <a href="https://paypal.me/MMS71017/15USD" target="_blank" rel="noopener" data-mared-buy="15" style="font-weight:700">اشترِ هذه الباقة</a><br><span style="font-size:13px">تشمل: قالب عربي–إنجليزي مختصر من أربع صفحات: الترحيب والتواصل، الوصول والدخول، الإنترنت، المغادرة.، ملف DOCX قابل للتحرير ونسخة PDF لمعاينة القالب قبل التعبئة.، تعليمات تعبئة من صفحة واحدة، تشمل استبدال الحقول وتصدير PDF وفحصه على الهاتف.، حق استخدام القالب وتعديله لإقامة واحدة، ومشاركة النسخة المعبأة مع ضيوفها.</span></li><li style="margin:8px 0"><b>إقامة مرتبة</b>: <b>$29</b> <small style="opacity:.75">(≈ ١٠٦ ر.ق تقريباً)</small> — <a href="https://paypal.me/MMS71017/29USD" target="_blank" rel="noopener" data-mared-buy="29" style="font-weight:700">اشترِ هذه الباقة</a><br><span style="font-size:13px">تشمل: قالب عربي–إنجليزي كامل من ثماني صفحات: الترحيب والتواصل، الوصول والدخول، الإنترنت، الأجهزة، قواعد الإقامة التشغيلية، الأعطال والطوارئ، الخدمات القريبة، المغادرة.، ملف DOCX قابل للتحرير ونسخة PDF لمعاينة القالب قبل التعبئة.، تعليمات تعبئة من صفحتين تتضمن أمثلة لإدخال البيانات وحذف الأقسام غير المناسبة وتصدير PDF.، قائمة فحص من صفحة واحدة لمراجعة الحقول واللغتين والروابط وأرقام الاتصال والقراءة على الهاتف.، حق استخدام القالب وتعديله لإقامة واحدة، ومشاركة النسخة المعبأة مع ضيوفها.</span></li><li style="margin:8px 0"><b>ضيافة متعددة</b>: <b>$49</b> <small style="opacity:.75">(≈ ١٧٨ ر.ق تقريباً)</small> — <a href="https://paypal.me/MMS71017/49USD" target="_blank" rel="noopener" data-mared-buy="49" style="font-weight:700">اشترِ هذه الباقة</a><br><span style="font-size:13px">تشمل: قالب عربي–إنجليزي كامل من ثماني صفحات: الترحيب والتواصل، الوصول والدخول، الإنترنت، الأجهزة، قواعد الإقامة التشغيلية، الأعطال والطوارئ، الخدمات القريبة، المغادرة.، ملف DOCX قابل للتحرير ونسخة PDF لمعاينة القالب قبل التعبئة؛ تنسخ الملف وتعبئه لكل إقامة بنفسك.، تعليمات تعبئة من صفحتين، وقائمة فحص من صفحة واحدة لمراجعة اللغتين والحقول والروابط والقراءة على الهاتف.، جدول متابعة قابل للتحرير من صفحة واحدة لخمس إقامات، يسجل اسم الإقامة وإصدار الدليل وتاريخ آخر مراجعة والبنود التي تحتاج تحديثًا، دون بيانات الضيوف.، حق استخدام القالب وتعديله لما يصل إلى خمس إقامات تديرها، ومشاركة النسخة المعبأة الخاصة بكل إقامة مع ضيوفها.</span></li></ul><p style="font-size:13px">السعر النهائي بالدولار الأمريكي ويُدفع عبر PayPal بلا رسوم إضافية من البائع. المبلغ بالريال تقريبي للإيضاح فقط، وقد يطبّق PayPal أو بنكك رسوم تحويل عملة.</p>
+<h3>طريقة التسليم</h3><p>بعد تأكيد الدفع عبر PayPal يصلك المنتج (ملف رقمي) على بريدك المسجّل في PayPal خلال ٢٤ ساعة كحد أقصى.</p><p dir="ltr" lang="en" style="font-size:13px">Digital file delivered to your PayPal email within 24 hours of payment confirmation.</p>
+<h3>سياسة الاسترداد</h3><p>يمكنك طلب استرداد كامل خلال 7 أيام من الشراء إذا لم تناسبك الحزمة، حتى بعد تنزيلها. تواصل مع البائع عبر وسيلة الدعم الموضحة في إيصال الطلب، وأرفق رقم العملية؛ لا يلزم تقديم سبب. يُعاد المبلغ إلى وسيلة الدفع الأصلية، ويعتمد وقت ظهوره على PayPal والبنك. بعد الاسترداد ينتهي حق استخدام القالب ويجب حذف نسخه والتوقف عن توزيعها. إذا تعذر تنزيل الملفات أو كانت تالفة، يمكنك طلب نسخة سليمة أو استرداد كامل خلال المدة نفسها. لا تنتقص هذه السياسة من أي حقوق إلزامية يقررها القانون المطبق. مهلة الأيام السبعة لا تُسقط حقوقك القانونية عند وجود عيب أو عدم مطابقة، ولا نفرض الاستبدال بدل الاسترداد متى كان الاسترداد حقًا لك، وإذا منحك قانون بلدك حقوقًا أوسع (مثل حق العدول) فهي محفوظة.</p>
+<h3>البائع والتواصل</h3><p>البائع: سمارت وورك — سجل تجاري قطري رقم 257327 — العنوان: قطر — للتواصل: <a href="mailto:qff.investment@gmail.com">qff.investment@gmail.com</a></p>
+<p><a href="terms.html">شروط البيع</a> · <a href="privacy.html">سياسة الخصوصية</a></p>
+</section><!-- mared:legal:end --><!-- mared:track:start --><script>(function(){var E="https://project--f828acae-b1b1-4da9-85f0-b801f1be3701-dev.lovable.app/api/public/track",P="4640c3a4-f66b-4194-a5bd-2a57873dad2f";function s(k,t){try{var d=JSON.stringify({p:P,k:k,t:t||""});if(navigator.sendBeacon){navigator.sendBeacon(E,new Blob([d],{type:"text/plain"}));}else{fetch(E,{method:"POST",body:d,mode:"no-cors",keepalive:true});}}catch(e){}}s("view");document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest("a");if(!a)return;var h=a.getAttribute("href")||"";if(/paypal\./i.test(h)){var m=h.match(/\/(\d+(?:\.\d+)?)USD/i);s("paypal_click",m?m[1]:"other");}},true);})();</script><!-- mared:track:end --><!-- mared:payouts:start --><section dir="rtl" style="text-align:center;padding:32px 16px;margin-top:32px;border-top:1px solid rgba(0,0,0,.08)"><p style="margin:0 0 12px;font-family:system-ui,sans-serif;font-weight:700">ادعم / اشترِ الآن</p><a href="https://paypal.me/MMS71017" target="_blank" rel="noopener" data-mared-payout="paypal" style="display:inline-block;margin:6px;padding:12px 22px;border-radius:12px;background:#e8b44a;color:#1a1408;font-weight:700;text-decoration:none;font-family:system-ui,sans-serif">ادفع عبر PayPal</a></section><!-- mared:payouts:end --></body>
+</html>
